@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/*
+  Digideck look: a Digivice LCD. Page, panels and ink come from three tokens that
+  swap between a daylight screen and a backlit one. The only saturated colours
+  are the card-game colours, so colour identity is what stands out.
+*/
+:root {
+  --screen: #d6ddc0;
+  --panel: #e7ecd4;
+  --ink: #1b2819;
+  --muted: #53634d;
+  --alert: #a3281f;
+  --good: #1d6a33;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --screen: #10170f;
+    --panel: #19231a;
+    --ink: #cde8b4;
+    --muted: #8da683;
+    --alert: #ff9080;
+    --good: #8fe39e;
+  }
+}
+
+@theme inline {
+  --color-screen: var(--screen);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-alert: var(--alert);
+  --color-good: var(--good);
+
+  --font-display: var(--font-pixel), ui-monospace, monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --shadow-pixel: 3px 3px 0 0 var(--ink);
+  --shadow-pixel-sm: 2px 2px 0 0 var(--ink);
+}
+
+/* The eight colours of the card game. */
+@theme {
+  --color-digi-red: #d9403e;
+  --color-digi-blue: #2f6fdb;
+  --color-digi-yellow: #e8b923;
+  --color-digi-green: #3aa655;
+  --color-digi-black: #23262b;
+  --color-digi-purple: #8a4fd0;
+  --color-digi-white: #f7f7f2;
+  --color-digi-colorless: #a7a9a0;
+}
+
+body {
+  background-color: var(--screen);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 16%, transparent) 1px,
+    transparent 1.3px
+  );
+  background-size: 8px 8px;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .panel {
+    @apply border-2 border-ink bg-panel shadow-pixel;
+  }
+
+  .field {
+    @apply w-full border-2 border-ink bg-panel px-3 py-2 text-ink placeholder:text-muted;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 border-2 border-ink bg-panel px-4 py-2 font-semibold text-ink shadow-pixel-sm
+      active:translate-x-px active:translate-y-px active:shadow-none
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-screen;
+  }
+}
